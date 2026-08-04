@@ -136,6 +136,32 @@ nav.links a.active{ color:var(--accent); }
 .hero-panel .k{ color:var(--accent-2); }
 .hero-panel .v{ color:var(--text); }
 
+/* ---------- HERO IMAGE ---------- */
+.hero-image {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.hero-image img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  display: block;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  background: transparent;
+  margin: 0 auto;
+}
+.hero-image .code-tag {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent-2);
+}
+
 @media (max-width:800px){
   .hero{ padding:120px 0 60px; }
   .hero-grid{ grid-template-columns:1fr; gap:34px; }
