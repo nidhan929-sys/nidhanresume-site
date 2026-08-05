@@ -2,8 +2,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
   if(menuBtn && navLinks){
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    const backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    document.body.appendChild(backdrop);
+
+    const toggleMenu = () => {
+      const isOpen = navLinks.classList.toggle('open');
+      backdrop.classList.toggle('open', isOpen);
+    };
+    const closeMenu = () => {
+      navLinks.classList.remove('open');
+      backdrop.classList.remove('open');
+    };
+
+    menuBtn.addEventListener('click', toggleMenu);
+    backdrop.addEventListener('click', closeMenu);
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   }
 
   const revealEls = document.querySelectorAll('.reveal');

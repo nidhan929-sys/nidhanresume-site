@@ -56,9 +56,14 @@ h1,h2,h3{ font-family:var(--sans); font-weight:800; letter-spacing:-0.02em; marg
 /* ---------- NAV ---------- */
 header.nav{
   position:fixed; top:0; left:0; right:0; z-index:100;
+}
+header.nav::before{
+  content:""; position:absolute; top:0; left:0; right:0; bottom:0;
   background:rgba(11,13,16,0.86);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
+  z-index:-1;
+  pointer-events:none;
 }
 .nav-inner{
   max-width:var(--maxw); margin:0 auto; padding:16px 28px;
@@ -82,16 +87,31 @@ nav.links a.active{ color:var(--accent); }
 .menu-btn{ display:none; background:none; border:none; color:var(--text); font-family:var(--mono); font-size:20px; cursor:pointer; }
 
 @media (max-width:860px){
-  nav.links{
-    position:fixed; top:57px; left:0; right:0; bottom:0; background:var(--bg);
-    flex-direction:column; padding:32px 28px; gap:22px;
-    transform:translateY(-8px); opacity:0; pointer-events:none;
-    transition:opacity .2s ease, transform .2s ease; overflow-y:auto;
+  .nav-backdrop {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 98;
   }
-  nav.links.open{ opacity:1; pointer-events:auto; transform:translateY(0); }
+  .nav-backdrop.open {
+    opacity: 1; pointer-events: auto;
+  }
+  nav.links{
+    position:fixed; top:0; right:0; bottom:0; left:auto;
+    width: 280px; max-width: 80%;
+    background: var(--bg-alt);
+    border-left: 1px solid var(--line);
+    flex-direction:column; padding: 80px 28px 32px; gap:24px;
+    transform:translateX(100%); opacity:1; pointer-events:none;
+    transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1); 
+    overflow-y:auto; z-index:100;
+  }
+  nav.links.open{ transform:translateX(0); pointer-events:auto; }
   nav.links a{ font-size:16px; }
   .nav-cta{ display:none; }
-  .menu-btn{ display:block; }
+  .menu-btn{ display:block; position:relative; z-index:101; }
 }
 
 /* ---------- PAGE HERO (subpages) ---------- */
